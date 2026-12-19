@@ -1,0 +1,10 @@
+# Boot 2026-12-18 01:32, udev rule capping the port at 8 GT/s. Matching kernel lines (pattern: device disconnected|BadTLP|BadDLLP|device lost from bus|SMU: bus error|ring .* timeout|GPU reset), wall-clock times: Hostname replaced with "host" and the journal boot id removed.
+2026-12-18T03:12:49-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+2026-12-18T04:00:18-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+2026-12-18T04:05:22-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+2026-12-18T04:11:48-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+2026-12-18T04:16:28-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+2026-12-18T04:20:31-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+2026-12-18T05:14:42-05:00 host kernel: pcieport 0000:0b:00.0:   [ 7] BadDLLP           | Receiver    | Data Link Layer  
+
+# Boot length (last kernel line): [19206.439417] s

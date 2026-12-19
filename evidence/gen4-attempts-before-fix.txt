@@ -1,0 +1,48 @@
+# Boot 2026-12-18 01:12. Times are seconds since boot (journald monotonic). Hostname replaced with "host" and the journal boot id removed.
+# Every sudo setpci write in that boot (30.w is Link Control 2, 10.w is Link Control; 0004 = target 16 GT/s, 0003 = 8 GT/s, 0c60 sets Retrain Link):
+92.191562 /usr/bin/setpci -s 0a:00.0 CAP_EXP+30.w=0004
+92.225871 /usr/bin/setpci -s 0a:00.0 CAP_EXP+10.w=0c60
+134.427607 /usr/bin/setpci -s 0a:00.0 CAP_EXP+30.w=0044
+134.456526 /usr/bin/setpci -s 0a:00.0 CAP_EXP+10.w=0c60
+158.188567 /usr/bin/setpci -s 0a:00.0 CAP_EXP+30.w=0003
+158.218394 /usr/bin/setpci -s 0a:00.0 CAP_EXP+10.w=0c60
+377.733655 /usr/bin/setpci -s 0a:00.0 CAP_EXP+30.w=0004
+377.776607 /usr/bin/setpci -s 0a:00.0 CAP_EXP+10.w=0c60
+451.114268 /usr/bin/setpci -s 0a:00.0 CAP_EXP+30.w=0003
+451.154826 /usr/bin/setpci -s 0a:00.0 CAP_EXP+10.w=0c60
+
+# First kernel lines after the first 16 GT/s retrain (92.19 s):
+[   92.253392] host kernel: pcieport 0000:0a:00.0:   [ 6] BadTLP            | Receiver    | Data Link Layer  
+[   92.253926] host kernel: pcieport 0000:0a:00.0:   [ 6] BadTLP            | Receiver    | Data Link Layer  
+[   92.257423] host kernel: pcieport 0000:0a:00.0:   [ 6] BadTLP            | Receiver    | Data Link Layer  
+
+# Counts per window (kernel lines containing BadTLP / 'device lost from bus'):
+window 92-100 s: BadTLP=20 device_lost=24
+window 130-140 s: BadTLP=20 device_lost=24
+window 376-400 s: BadTLP=41 device_lost=60
+
+# My terminal after the Gen4 retrain:
+# 1. Set Target Link Speed on 0a:00.0 to 16.0 GT/s (0x4) while preserving upper bits of LnkCtl2 (CAP_EXP+30.w)
+LNKCTL2=$(sudo setpci -s 0a:00.0 CAP_EXP+30.w)
+sudo setpci -s 0a:00.0 CAP_EXP+30.w=$(printf "%04x" $(( (0x$LNKCTL2 & 0xfff0) | 0x4 )))
+
+# 2. Trigger PCIe Link Retrain on 0a:00.0 (bit 5 = 0x20 on CAP_EXP+10.w)
+LNKCTL=$(sudo setpci -s 0a:00.0 CAP_EXP+10.w)
+sudo setpci -s 0a:00.0 CAP_EXP+10.w=$(printf "%04x" $(( 0x$LNKCTL | 0x20 )))
+sleep 1
+
+# 3. Verify LnkSta and LnkCtl2 on 0a:00.0 and 0b:00.0
+sudo lspci -s 0a:00.0 -vvv | grep -E "LnkSta:|LnkCtl2:"
+sudo lspci -s 0b:00.0 -vvv | grep -E "LnkSta:|LnkCtl2:"
+
+        LnkSta:    Speed 16GT/s, Width x4
+        LnkCtl2: Target Link Speed: 16GT/s, EnterCompliance- SpeedDis-, Selectable De-emphasis: -6dB
+
+# My next read of the same ports in that terminal. 0b:00.0 does not answer and 0a:00.0 is at 2.5 GT/s x1:
+===== 0a:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us
+        LnkCtl:    ASPM Disabled; LnkDisable- CommClk+
+        LnkSta:    Speed 2.5GT/s, Width x1
+
+===== 0b:00.0 =====
+(no output)

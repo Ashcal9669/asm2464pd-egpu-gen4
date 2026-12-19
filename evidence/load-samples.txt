@@ -1,0 +1,30 @@
+# Load samples. These were copied from my terminal output at the time; they were not saved to a file then.
+# 03:00.0 is the host's RX 7600 XT. 0d:00.0 is the GPU behind the ASM2464PD.
+
+## Boot 2026-12-18 01:32, 8 GT/s cap: Ollama (qwen3-embedding:8b, 100% GPU) split across both GPUs
+03:00.0 busy=85% vram=9190M  0d:00.0 busy=0% vram=1995M  | 0a:00.0 8.0 GT/s PCIe x4 | 0b:00.0 8.0 GT/s PCIe x4
+03:00.0 busy=96% vram=9190M  0d:00.0 busy=0% vram=1995M  | 0a:00.0 8.0 GT/s PCIe x4 | 0b:00.0 8.0 GT/s PCIe x4
+03:00.0 busy=80% vram=9190M  0d:00.0 busy=19% vram=1995M  | 0a:00.0 8.0 GT/s PCIe x4 | 0b:00.0 8.0 GT/s PCIe x4
+03:00.0 busy=87% vram=9190M  0d:00.0 busy=0% vram=1995M  | 0a:00.0 8.0 GT/s PCIe x4 | 0b:00.0 8.0 GT/s PCIe x4
+03:00.0 busy=84% vram=9210M  0d:00.0 busy=0% vram=2023M  | 0a:00.0 8.0 GT/s PCIe x4 | 0b:00.0 8.0 GT/s PCIe x4
+03:00.0 busy=82% vram=9210M  0d:00.0 busy=0% vram=2023M  | 0a:00.0 8.0 GT/s PCIe x4 | 0b:00.0 8.0 GT/s PCIe x4
+
+## Same boot, 8 GT/s cap: `hashcat -m 22000 ... -d 6 -w 4` on the GPU behind the ASM2464PD (first window, then a second window later)
+03:00.0 busy=1% vram=9210M 6W 47C | 0d:00.0 busy=99% vram=4725M 99W 50C | 0a 8.0 x4
+03:00.0 busy=0% vram=9210M 7W 47C | 0d:00.0 busy=90% vram=4725M 97W 51C | 0a 8.0 x4
+03:00.0 busy=0% vram=9210M 3W 46C | 0d:00.0 busy=99% vram=4725M 100W 52C | 0a 8.0 x4
+03:00.0 busy=1% vram=9210M 13W 46C | 0d:00.0 busy=99% vram=4725M 99W 52C | 0a 8.0 x4
+03:00.0 busy=0% vram=9210M 15W 47C | 0d:00.0 busy=99% vram=4725M 100W 53C | 0a 8.0 x4
+6600: busy= 98% 100W 55C vram=4725M | 0a 8.0 x4 | 0b 8.0 x4
+6600: busy= 99% 100W 55C vram=4725M | 0a 8.0 x4 | 0b 8.0 x4
+6600: busy= 98%  99W 55C vram=4725M | 0a 8.0 x4 | 0b 8.0 x4
+
+## Boot 2026-12-18 18:43, after the solder, 16 GT/s: two Geekbench runs at once (--gpu-device-id 0 and --gpu-device-id 1)
+19:04:59 03:00.0 busy= 75% 114W 58C vram=783M | 0d:00.0 busy= 94% 94W 39C vram=769M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:04 03:00.0 busy=  0% 7W 46C vram=201M | 0d:00.0 busy=  0% 3W 34C vram=187M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:09 03:00.0 busy= 95% 146W 60C vram=450M | 0d:00.0 busy= 97% 99W 41C vram=434M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:14 03:00.0 busy=  0% 10W 47C vram=450M | 0d:00.0 busy=  0% 3W 37C vram=434M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:19 03:00.0 busy=  0% 8W 45C vram=211M | 0d:00.0 busy=  0% 3W 35C vram=196M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:24 03:00.0 busy=  0% 8W 45C vram=222M | 0d:00.0 busy= 96% 49W 40C vram=695M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:29 03:00.0 busy= 89% 89W 53C vram=968M | 0d:00.0 busy=  0% 3W 36C vram=205M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4
+19:05:34 03:00.0 busy=  0% 8W 44C vram=222M | 0d:00.0 busy= 98% 36W 39C vram=952M | 0a:00.0 16.0 x4 0b:00.0 16.0 x4

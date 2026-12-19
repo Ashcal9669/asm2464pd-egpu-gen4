@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1b21", ATTR{device}=="0x2463", ATTR{max_link_width}=="4", RUN+="/bin/sh -c '/usr/bin/setpci -s %k CAP_EXP+30.w=4:f; /usr/bin/setpci -s %k CAP_EXP+10.w=20:20'"

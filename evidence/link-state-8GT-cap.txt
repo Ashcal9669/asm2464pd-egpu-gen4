@@ -1,0 +1,50 @@
+# Gen3 cap (rule set 8 GT/s). Read during the 2026-12-18 01:32 boot.
+===== 00:03.1 =====
+		LnkCap:	Port #0, Speed 2.5GT/s, Width x1, ASPM L1, Exit Latency L1 <4us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 2.5GT/s, Width x1
+
+===== 09:00.0 =====
+		LnkCap:	Port #1, Speed 2.5GT/s, Width x1, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+		LnkSta:	Speed 2.5GT/s, Width x1
+
+===== 0a:00.0 =====
+		LnkCap:	Port #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+		LnkSta:	Speed 8GT/s, Width x4
+
+===== 0b:00.0 =====
+		LnkCap:	Port #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+		LnkSta:	Speed 8GT/s (downgraded), Width x4 (downgraded)
+
+===== 0c:00.0 =====
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; LnkDisable- CommClk+
+		LnkSta:	Speed 16GT/s, Width x16
+
+===== 0d:00.0 =====
+		LnkCap:	Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+		LnkCtl:	ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 16GT/s, Width x16
+
+===== 00:01.1 =====
+		LnkCap:	Port #2, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 16GT/s, Width x4
+
+===== 01:00.0 =====
+		LnkCap:	Port #2, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <64us
+		LnkCtl:	ASPM L1 Enabled; LnkDisable- CommClk+
+		LnkSta:	Speed 16GT/s, Width x4 (downgraded)
+
+===== 02:00.0 =====
+		LnkCap:	Port #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <1us
+		LnkCtl:	ASPM L1 Enabled; LnkDisable- CommClk+
+		LnkSta:	Speed 16GT/s, Width x8
+
+===== 03:00.0 =====
+		LnkCap:	Port #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <1us
+		LnkCtl:	ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+		LnkSta:	Speed 16GT/s, Width x8

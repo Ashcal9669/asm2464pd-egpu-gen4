@@ -1,0 +1,83 @@
+# Boot 2026-12-19 00:29. 16 GT/s set by the udev rule (no manual setpci in this boot's journal, see error-counts-by-boot.txt).
+# hashcat -m 22000 ~/testap.hc22000 ~/wordlists/all_in_one.txt -d 4,6 -w 4
+# Device #04 = AMD Radeon RX 7600 XT (host, direct PCIe). Device #06 = AMD Radeon RX 6600 (behind the ASM2464PD).
+# Journal-verified: 0 matching error lines (device disconnected|BadTLP|BadDLLP|device lost from bus|SMU: bus error|ring .* timeout|GPU reset)
+# and 0 "PCIe Bus Error" lines of any kind between 2026-12-19 01:13:00 and 01:58:30 (covers the whole run below).
+
+Started: Sat Dec 19 01:13:47 2026
+Stopped: Sat Dec 19 01:57:19 2026 (I quit it myself; it did not fail)
+
+Status check 1 (5 min 54 s in):
+Speed.#04........:   504.7 kH/s (60.98ms) @ Accel:128 Loops:1024 Thr:64 Vec:1
+Speed.#06........:   406.5 kH/s (100.67ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Hardware.Mon.#04.: Temp: 54c Fan:100% Util:100% Core:2659MHz Mem: 456MHz Bus:8x4
+Hardware.Mon.#06.: Temp: 56c Fan:100% Util: 97% Core:2470MHz Mem: 875MHz Bus:16x4
+
+Status check 2 (16 min 49 s in):
+Speed.#04........:   505.0 kH/s (60.92ms) @ Accel:128 Loops:1024 Thr:64 Vec:1
+Speed.#06........:   405.8 kH/s (100.79ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Hardware.Mon.#04.: Temp: 55c Fan:100% Util:100% Core:2670MHz Mem: 772MHz Bus:8x4
+Hardware.Mon.#06.: Temp: 56c Fan:100% Util: 99% Core:2375MHz Mem: 875MHz Bus:16x4
+
+Status check 3 (42 min 8 s in):
+Speed.#04........:   504.8 kH/s (61.41ms) @ Accel:128 Loops:1024 Thr:64 Vec:1
+Speed.#06........:   405.5 kH/s (100.82ms) @ Accel:192 Loops:1024 Thr:64 Vec:1
+Hardware.Mon.#04.: Temp: 54c Fan:100% Util:100% Core:2689MHz Mem: 772MHz Bus:8x4
+Hardware.Mon.#06.: Temp: 57c Fan:100% Util: 99% Core:2380MHz Mem: 875MHz Bus:16x4
+
+Quit (42 min 10 s, I pressed q):
+Hardware.Mon.#04.: Temp: 55c Fan:100% Util:100% Core:2660MHz Mem: 456MHz Bus:8x4
+Hardware.Mon.#06.: Temp: 56c Fan:100% Util: 13% Core:2710MHz Mem: 675MHz Bus:16x4
+
+Note: hashcat's "Bus:" readout printed 8x4 for #04 (RX 7600 XT) and 16x4 for #06 (RX 6600) in all four readings. I have not checked how hashcat derives that field, so I do not rely on it alone. What I rely on is the lspci read below, taken right after the run, and the journal check above. I did not poll lspci during the run.
+
+# lspci read right after the run (both ports at 16 GT/s x4 simultaneously):
+===== 00:03.1 =====
+        LnkCap:    Port #0, Speed 2.5GT/s, Width x1, ASPM L1, Exit Latency L1 <4us
+        LnkCtl:    ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+        LnkSta:    Speed 2.5GT/s, Width x1
+
+===== 09:00.0 =====
+        LnkCap:    Port #1, Speed 2.5GT/s, Width x1, ASPM L1, Exit Latency L1 <64us
+        LnkCtl:    ASPM Disabled; LnkDisable- CommClk+
+        LnkSta:    Speed 2.5GT/s, Width x1
+
+===== 0a:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us
+        LnkCtl:    ASPM Disabled; LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x4
+
+===== 0b:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <64us
+        LnkCtl:    ASPM Disabled; LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x4 (downgraded)
+
+===== 0c:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+        LnkCtl:    ASPM Disabled; LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x16
+
+===== 0d:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x16, ASPM L0s L1, Exit Latency L0s <64ns, L1 <1us
+        LnkCtl:    ASPM Disabled; RCB 64 bytes, LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x16
+
+===== 00:01.1 =====
+        LnkCap:    Port #2, Speed 16GT/s, Width x4, ASPM L1, Exit Latency L1 <64us
+        LnkCtl:    ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x4
+
+===== 01:00.0 =====
+        LnkCap:    Port #2, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <64us
+        LnkCtl:    ASPM L1 Enabled; LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x4 (downgraded)
+
+===== 02:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <1us
+        LnkCtl:    ASPM L1 Enabled; LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x8
+
+===== 03:00.0 =====
+        LnkCap:    Port #0, Speed 16GT/s, Width x8, ASPM L1, Exit Latency L1 <1us
+        LnkCtl:    ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+
+        LnkSta:    Speed 16GT/s, Width x8

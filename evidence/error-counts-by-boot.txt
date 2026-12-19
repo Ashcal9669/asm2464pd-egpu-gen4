@@ -1,0 +1,8 @@
+# Kernel journal lines matching: device disconnected|BadTLP|BadDLLP|device lost from bus|SMU: bus error|ring .* timeout|GPU reset
+# Boot length is the time of the last journal entry from any unit. Written 2026-12-19 02:31:29 EST; the 2026-12-19 00:29 boot was still running.
+# boot start | what was configured | boot length | matches
+2026-12-18 01:12 | three 16 GT/s attempts (92, 134, 377 s) and two 8 GT/s (158, 451 s), set by hand | 1204 s | 956
+2026-12-18 01:32 | 8 GT/s cap from the udev rule | 19206 s | 7
+2026-12-18 18:43 | after the solder; 16 GT/s set by hand at 311 s | 3595 s | 0
+2026-12-18 19:45 | after the solder; link state not recorded | 246 s | 0
+2026-12-19 00:29 | after the solder; 16 GT/s from the udev rule, no sudo setpci in the journal | 7335 s | 0

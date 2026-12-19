@@ -1,0 +1,27 @@
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 4a02fc807..c2e37ef4a 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -122,6 +122,22 @@ int pcie_failed_link_retrain(struct pci_dev *dev)
+ 
+ 	pcie_capability_read_word(dev, PCI_EXP_LNKCTL2, &lnkctl2);
+ 	if ((lnkctl2 & PCI_EXP_LNKCTL2_TLS) == PCI_EXP_LNKCTL2_TLS_2_5GT) {
++		if (dev->vendor == 0x1b21 && dev->device == 0x2463) {
++			int i;
++
++			for (i = 0; i < 100; i++) {
++				pcie_capability_read_word(dev, PCI_EXP_LNKSTA, &lnksta);
++				if (lnksta & PCI_EXP_LNKSTA_DLLLA) {
++					pci_info(dev, "ASM2464PD: Gen1 link is active; retaining target speed\n");
++					return 0;
++				}
++				msleep(1);
++			}
++
++			pci_err(dev, "ASM2464PD: Gen1 retrain did not produce an active link\n");
++			return -ENOLINK;
++		}
++
+ 		pci_info(dev, "removing 2.5GT/s downstream link speed restriction\n");
+ 		ret = pcie_set_target_speed(dev, speed_cap, false);
+ 		if (ret)
